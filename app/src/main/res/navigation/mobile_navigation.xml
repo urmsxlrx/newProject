@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mobile_navigation"
+    app:startDestination="@+id/navigation_home">
+    <fragment
+        android:id="@+id/addWorkoutFragment"
+        android:name="com.example.sportapp.ui.workout.AddWorkoutFragment"
+        android:label="fragment_add_workout"
+        tools:layout="@layout/fragment_add_workout"
+        />
+    <fragment
+        android:id="@+id/navigation_profile"
+        android:name="com.example.sportapp.ui.profile.ProfileFragment"
+        android:label="fragment_profile"
+        tools:layout="@layout/fragment_profile" />
+    <fragment
+        android:id="@+id/navigation_home"
+        android:name="com.example.sportapp.ui.home.HomeFragment"
+        android:label="fragment_home"
+        tools:layout="@layout/fragment_home" />
+    <fragment
+        android:id="@+id/navigation_dumbbell"
+        android:name="com.example.sportapp.ui.workout.WorkoutFragment"
+        android:label="fragment_workout"
+        tools:layout="@layout/fragment_workout" >
+        <action
+            android:id="@+id/action_navigation_dumbbell_to_createNewWorkoutFragment"
+            app:destination="@id/createNewWorkoutFragment" />
+        <action
+            android:id="@+id/action_navigation_dumbbell_to_addWorkoutFragment"
+            app:destination="@id/addWorkoutFragment" />
+        <action
+            android:id="@+id/action_navigation_dumbbell_to_chartFragment"
+            app:destination="@id/chartFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/createNewWorkoutFragment"
+        android:name="com.example.sportapp.ui.workout.CreateNewWorkoutFragment"
+        android:label="CreateNewWorkoutFragment"
+        tools:layout="@layout/fragment_create_new_workout"/>
+
+    <activity
+        android:id="@+id/mainActivity"
+        android:name="com.example.sportapp.MainActivity"
+        android:label="MainActivity"
+        tools:layout="@layout/activity_main"/>
+    <activity
+        android:id="@+id/loginActivity"
+        android:name="com.example.sportapp.ui.authentication.LoginActivity"
+        android:label="LoginActivity"
+        tools:layout="@layout/activity_login"/>
+    <activity
+        android:id="@+id/registrationActivity"
+        android:name="com.example.sportapp.ui.authentication.RegistrationActivity"
+        android:label="RegistrationActivity"
+        tools:layout="@layout/activity_registration"/>
+    <fragment
+        android:id="@+id/chartFragment"
+        android:name="com.example.sportapp.ui.workout.ChartFragment"
+        android:label="fragment_chart"
+        tools:layout="@layout/fragment_chart" />
+</navigation>
